@@ -198,3 +198,8 @@ footer p { margin: 0 0 .4rem; }
 .award-num { font-family: var(--font-body); font-size: .9rem; font-weight: 700; color: var(--pm-ink-soft); letter-spacing: 0; white-space: nowrap; }
 .award-person { margin: .3rem 0 0; font-weight: 700; }
 .awards-more { margin: 0 0 1.5rem; font-weight: 800; }
+
+/* Results-by-year index (/community-tournament-dashboard) */
+.years .tile h3 { font-size: 1.6rem; }
+.tile.soon { --accent: var(--pm-cream-2); background: transparent; box-shadow: none; border: 2px dashed var(--pm-cream-2); border-left-width: .45rem; border-left-style: solid; }
+.tile.soon p { font-weight: 700; }

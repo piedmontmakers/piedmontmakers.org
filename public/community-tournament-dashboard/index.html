@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LEGO League Community Tournament 2026 | Piedmont Makers</title>
-  <meta name="description" content="Awards, robot game results and photos from the Piedmont Makers FIRST LEGO League Challenge Community Tournament, held December 5, 2026.">
+  <title>LEGO League Community Tournament results | Piedmont Makers</title>
+  <meta name="description" content="Results, awards and photos from each year of the Piedmont Makers LEGO League Community Tournament.">
   <link rel="icon" href="/img/brand/makey.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Manrope:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="/community-tournament-dashboard/style.css">
+  <link rel="stylesheet" href="/ct-2026/style.css">
   <!-- PostHog: same project and settings as src/components/PostHog.astro -->
   <script>
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys getNextSurveyStep onSessionId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -20,48 +20,32 @@
   <header class="site-header">
     <div class="shell">
       <a href="/community-tournament-dashboard"><img class="logo" src="/img/brand/logo.png" alt="Piedmont Makers" width="1200" height="296"></a>
-      <nav><a href="/community-tournament-dashboard/about.html">About the tournament</a></nav>
+      <nav><a href="/calendar">Calendar</a></nav>
     </div>
   </header>
 
   <main class="shell">
     <section class="hero">
-      <span class="ribbon red">Held December 5, 2026</span>
+      <span class="ribbon red">Results by year</span>
       <h1>LEGO League Community Tournament</h1>
-      <p>FIRST LEGO League Challenge · BIOGLOW season · 62 teams</p>
+      <p>Awards, robot game results and photos from each year's tournament.</p>
     </section>
 
-    <nav class="links" aria-label="Tournament links">
-      <a class="tile red" href="/community-tournament-dashboard/awards.html">
-        <h3>Tournament Awards</h3>
-        <p>See which teams won judged and Kids' Choice awards.</p>
-        <span class="go">See the winners →</span>
-      </a>
-      <a class="tile" href="https://scoreboard.piedmontmakers.org" target="_blank" rel="noopener">
-        <h3>Robot Game Results</h3>
-        <p>Final robot game scores for every team.</p>
+    <nav class="links years" aria-label="Tournament years">
+      <a class="tile red" href="/ct-2026">
+        <h3>2026</h3>
+        <p>FIRST LEGO League · BIOGLOW</p>
         <span class="go">See results →</span>
       </a>
-      <a class="tile" href="https://photos.app.goo.gl/oQV7kdV7LreaqCB96" target="_blank" rel="noopener">
-        <h3>Relive the day</h3>
-        <p>Browse photos from the tournament, and add your own.</p>
-        <span class="go">Open the album →</span>
-      </a>
-      <a class="tile purple" href="/community-tournament-dashboard/about.html">
-        <h3>About the 2026 BIOGLOW tournament</h3>
-        <p>How the robot game, missions, judging and awards work.</p>
-        <span class="go">Read more →</span>
-      </a>
-      <a class="tile ink" href="/about-us">
-        <h3>About Piedmont Makers</h3>
-        <p>The East Bay nonprofit that runs this tournament and our LEGO League teams.</p>
-        <span class="go">Learn more →</span>
-      </a>
+      <div class="tile soon">
+        <h3>2025 and earlier</h3>
+        <p>Coming soon</p>
+      </div>
     </nav>
   </main>
 
   <footer class="shell">
-    <p>Hosted by Piedmont Makers and run by volunteers. Thank you to every referee, judge and helper!</p>
+    <p>Hosted by Piedmont Makers and run by volunteers. <a href="/about-us">About Piedmont Makers</a></p>
   </footer>
 </body>
 </html>

@@ -6,7 +6,7 @@ program: "robotics"
 summary: "The home community tournament for LEGO League Challenge teams, with game tables, judging, and awards."
 actions:
   - type: info
-    url: "/community-tournament-dashboard"
+    url: "/ct-2026"
     label: "Tournament results"
   - type: volunteer
     url: "https://www.signupgenius.com/go/4090E4CABA82BABFC1-67293833-2026"
