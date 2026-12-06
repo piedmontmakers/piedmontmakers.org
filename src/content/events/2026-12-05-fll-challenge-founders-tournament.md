@@ -7,7 +7,7 @@ summary: "The home community tournament for LEGO League Challenge teams, with ga
 actions:
   - type: info
     url: "/community-tournament-dashboard"
-    label: "Tournament dashboard"
+    label: "Tournament results"
   - type: volunteer
     url: "https://www.signupgenius.com/go/4090E4CABA82BABFC1-67293833-2026"
   - type: info
