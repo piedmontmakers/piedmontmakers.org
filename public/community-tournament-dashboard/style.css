@@ -173,3 +173,28 @@ footer { padding: 1.5rem 0 2.5rem; font-size: .85rem; color: var(--pm-ink-soft);
 footer p { margin: 0 0 .4rem; }
 
 [hidden] { display: none !important; }
+
+/* Awards page */
+.awards-section { margin-bottom: 2rem; }
+.awards-section h2 { font-size: 1.15rem; margin-bottom: .9rem; }
+.awards-intro { margin: -.4rem 0 .9rem; color: var(--pm-ink-soft); font-weight: 600; }
+.award-champion {
+  background: var(--pm-ink); color: white; border-radius: 1rem; box-shadow: var(--shadow-card);
+  padding: 1.4rem 1.25rem; margin-bottom: .9rem; border-left: .45rem solid var(--pm-red);
+}
+.award-champion .award-name { color: #7FD8FF; }
+.award-champion .award-team { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+.award-champion .award-num { color: rgba(255,255,255,.7); }
+.award-note { margin: .5rem 0 0; font-size: .95rem; color: rgba(255,255,255,.85); }
+.award-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; grid-template-columns: 1fr; }
+@media (min-width: 36rem) { .award-grid { grid-template-columns: 1fr 1fr; } }
+.award {
+  background: var(--pm-paper); border-radius: 1rem; box-shadow: var(--shadow-card);
+  padding: 1rem 1.25rem; border-left: .45rem solid var(--pm-cyan);
+}
+#kids-heading ~ .award-grid .award { border-left-color: var(--pm-purple); }
+.award-name { margin: 0 0 .25rem; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--pm-ink-soft); }
+.award-team { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; line-height: 1.15; letter-spacing: var(--tracking-display); }
+.award-num { font-family: var(--font-body); font-size: .9rem; font-weight: 700; color: var(--pm-ink-soft); letter-spacing: 0; white-space: nowrap; }
+.award-person { margin: .3rem 0 0; font-weight: 700; }
+.awards-more { margin: 0 0 1.5rem; font-weight: 800; }
