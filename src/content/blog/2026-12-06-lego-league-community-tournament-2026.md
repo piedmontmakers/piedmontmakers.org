@@ -13,6 +13,14 @@ On Saturday, December 5, 62 FIRST LEGO League Challenge teams spent the day at P
 Teams and families packed the Morrison Gym for the opening ceremony, where 11-year-old Eli Brosh sang the national anthem. The first robot game match started at 9:10 AM.
 
 <figure>
+  <video controls playsinline preload="none" width="960" height="540" style="width: 100%; height: auto;" poster="/img/blog/lego-league-tournament-2026/national-anthem-poster.jpg" aria-label="Video: Eli Brosh sings the national anthem at the tournament's opening ceremony.">
+    <source src="/img/blog/lego-league-tournament-2026/national-anthem.mp4" type="video/mp4" />
+    <track kind="captions" src="/img/blog/lego-league-tournament-2026/national-anthem.vtt" srclang="en" label="English" />
+  </video>
+  <figcaption>Eli Brosh, 11, sings the national anthem to open the tournament.</figcaption>
+</figure>
+
+<figure>
   <img src="/img/blog/lego-league-tournament-2026/elephant-hats.jpg" alt="Seven LEGO League students in gray plush elephant hats give a thumbs up next to a BIOGLOW game table, most of them in navy Piedmont Makers shirts." />
   <figcaption>A team in matching elephant hats, ready for its next match.</figcaption>
 </figure>
