@@ -2,7 +2,7 @@
 title: "Teacher Grants grow: $36,000 for STEAM projects in Piedmont and Oakland classrooms"
 pubDate: 2026-12-15
 author: "Rebecca Heywood and Margaret Bridges"
-excerpt: "This year Piedmont Makers expanded its Teacher Grants beyond Piedmont, funding 36 STEAM classroom projects at 15 public schools in Piedmont and Oakland, from wind turbine testing to printmaking to a classroom greenhouse."
+excerpt: "This year Piedmont Makers expanded its Teacher Grants beyond Piedmont, funding 34 STEAM classroom projects at 14 public schools in Piedmont and Oakland, from wind turbine testing to printmaking to a classroom greenhouse."
 heroImage: "/img/blog/teacher-grants-2026-27/hero.jpg"
 heroImageAlt: "A Piedmont High student solders the wiring inside a marbled purple electric guitar body, with soldering irons and a printed wiring diagram on the workbench."
 heroImageCaption: "Wiring a guitar in Piedmont High's guitar engineering class. Photo courtesy of Piedmont Unified School District."
@@ -10,14 +10,14 @@ heroImageCaption: "Wiring a guitar in Piedmont High's guitar engineering class. 
 
 Piedmont Makers has given STEAM grants to teachers since 2016. For most of that time the program served Piedmont's public schools, where our nonprofit got its start. The kids and families in our robotics teams and maker programs come from all over the East Bay, though, and this year we expanded Teacher Grants to schools across the region, starting with Oakland, so the program better reflects the communities we serve.
 
-Together, these grants put **more than $36,000** toward **36 classroom projects** at **15 public schools** in Piedmont and Oakland.
+Together, these grants put **more than $36,000** toward **34 classroom projects** at **14 public schools** in Piedmont and Oakland.
 
 ## How this year's grants were made
 
 Teachers came to us two ways this year:
 
 - **Piedmont Unified** educators applied through our annual Teacher Grants round. We received 39 applications requesting about $65,000, and after a careful review we awarded $30,365 to 26 educators at every school in the district.
-- **Oakland teachers** had posted STEAM projects on [DonorsChoose](https://www.donorschoose.org/), and we funded 10 of them, $6,101 in all, at 9 schools.
+- **Oakland teachers** had posted STEAM projects on [DonorsChoose](https://www.donorschoose.org/), and we funded 9 of them, $6,101 in all, at 8 schools.
 
 ## What teachers are building
 
@@ -71,7 +71,7 @@ The best part of reading these applications is seeing what teachers want to try 
 | Traditional Mexican God's Eye crafts for Spanish | Piedmont Middle School | $200 |
 | Interactive learning materials for Spanish | Piedmont Middle School | $200 |
 
-DonorsChoose amounts are rounded to the nearest dollar. Past years' awards are on our [Teacher Grants page](/teacher-grants).
+DonorsChoose amounts are rounded to the nearest dollar. This year's awards and past years' are on our [Teacher Grants page](/teacher-grants).
 
 ## Thank you, teachers
 

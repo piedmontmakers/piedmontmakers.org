@@ -2,6 +2,7 @@ import type { APIContext } from "astro";
 import { stats } from "../data/stats";
 import { board, boardMemberCount } from "../data/board";
 import {
+  grants_2026_27,
   grants_2025_26,
   grants_2024_25,
   grants_2023_24,
@@ -57,6 +58,7 @@ export async function GET(context: APIContext) {
       totalAwarded,
       totalProjects,
       years: [
+        { year: "2026-27", ...pick(grants_2026_27) },
         { year: "2025-26", ...pick(grants_2025_26) },
         { year: "2024-25", ...pick(grants_2024_25) },
         { year: "2023-24", ...pick(grants_2023_24) },

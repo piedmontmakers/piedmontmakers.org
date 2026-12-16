@@ -9,6 +9,79 @@
 
 import { parseAmount, formatAmountKPlus, formatCountPlus } from "./stats";
 
+// 2026-27 is the first year the program reached beyond Piedmont Unified:
+// a PUSD application round ($30,365, 26 educators, 6 schools) plus
+// DonorsChoose projects at Oakland schools ($6,101, 9 projects, 8 schools).
+// Awards are grouped by subject rather than by district, on purpose: the
+// story is the teachers' projects, not which district got what. Totals
+// include transaction and platform fees, so they run a little above the sum
+// of the line items; that's expected and not called out on the page.
+export const grants_2026_27 = {
+  total: "$36,466",
+  schools: 14,
+  projects: 34,
+  applications: { submitted: 39, requested: "$65,000" },
+  awards: [
+    {
+      area: "Engineering, building, and maker spaces",
+      items: [
+        { project: "Recess maker space materials for the school libraries", school: "Beach, Havens & Wildwood", amount: "$1,500" },
+        { project: "Wind turbine design-testing equipment", school: "Wildwood Elementary", amount: "$1,300" },
+        { project: "Earthquake shake table", school: "Wildwood Elementary", amount: "$200" },
+        { project: "Hands-on building materials", school: "Achieve Academy", amount: "$204" },
+        { project: "Parts for Hummingbird robotics kits", school: "Piedmont Middle School", amount: "$1,505" },
+        { project: "Sewing machines and carpentry tools for the Life Lab", school: "Piedmont Middle School", amount: "$5,000" },
+        { project: "Woodshop project supplies", school: "Montera Middle School", amount: "$389" },
+        { project: "Belt/disc sander and jigsaw for the Engineering Lab", school: "Piedmont & Millennium High", amount: "$3,000" },
+        { project: "Stocking the school makerspace", school: "Oakland High School", amount: "$946" },
+      ],
+    },
+    {
+      area: "Science and nature",
+      items: [
+        { project: "Earth-Sun model", school: "Beach Elementary", amount: "$100" },
+        { project: "Microscope and acrylic trays for studying nature", school: "Wildwood Elementary", amount: "$150" },
+        { project: "Joining the Cornell Lab's Project FeederWatch", school: "Wildwood Elementary", amount: "$1,100" },
+        { project: "Building a greenhouse in the classroom", school: "Frick United Academy of Language", amount: "$450" },
+        { project: "Lab equipment to outfit a science classroom", school: "Oakland School for the Arts", amount: "$480" },
+        { project: "Honors and AP Physics C lab materials", school: "Piedmont & Millennium High", amount: "$2,850" },
+        { project: "Biology lab equipment", school: "Piedmont & Millennium High", amount: "$1,200" },
+      ],
+    },
+    {
+      area: "Art, film, and design",
+      items: [
+        { project: "Felt plushies with LEDs", school: "Beach Elementary", amount: "$300" },
+        { project: "Art supplies", school: "Markham Elementary", amount: "$260" },
+        { project: "Printmaking supplies for young artists", school: "Lockwood STEAM Academy", amount: "$1,140" },
+        { project: "Camcorders, document cameras, webcams, and stands for film and animation", school: "Piedmont Middle School", amount: "$7,000" },
+        { project: "Yarn, crochet hooks, and knitting needles for the Fiber Arts Club", school: "Piedmont Middle School", amount: "$200" },
+        { project: "Shelves for the ceramics kiln", school: "Piedmont & Millennium High", amount: "$1,150" },
+        { project: "Figure sculpture materials inspired by Alberto Giacometti", school: "Piedmont & Millennium High", amount: "$200" },
+        { project: "DSLR cameras for photography classes", school: "Ralph Bunche High School", amount: "$1,308" },
+      ],
+    },
+    {
+      area: "Early learning",
+      items: [
+        { project: "Classroom materials for TK", school: "Beach Elementary", amount: "$400" },
+        { project: "Classroom materials for TK", school: "Wildwood Elementary", amount: "$280" },
+        { project: "Magnetic building tiles and classroom materials for kindergarten", school: "Havens Elementary", amount: "$570" },
+        { project: "Caterpillar enclosure for preschool", school: "Havens Elementary", amount: "$60" },
+        { project: "Magnetic ten frames for early math", school: "Achieve Academy", amount: "$413" },
+      ],
+    },
+    {
+      area: "World languages and culture",
+      items: [
+        { project: "Roman aqueduct building challenge for Latin", school: "Beach, Havens & Wildwood", amount: "$500" },
+        { project: "Traditional Mexican God's Eye crafts for Spanish", school: "Piedmont Middle School", amount: "$200" },
+        { project: "Interactive learning materials for Spanish", school: "Piedmont Middle School", amount: "$200" },
+      ],
+    },
+  ],
+};
+
 export const grants_2025_26 = {
   total: "$25,694",
   schools: 6,
@@ -127,7 +200,7 @@ export const grants_2023_24 = {
 
 // Roll-ups for the totals strip, computed from the year data above so they
 // can't drift when a new round is added.
-export const allYears = [grants_2025_26, grants_2024_25, grants_2023_24];
+export const allYears = [grants_2026_27, grants_2025_26, grants_2024_25, grants_2023_24];
 export const totalAwarded = formatAmountKPlus(
   allYears.reduce((sum, y) => sum + parseAmount(y.total), 0)
 );

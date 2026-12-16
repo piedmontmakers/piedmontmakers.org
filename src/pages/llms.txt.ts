@@ -25,7 +25,7 @@ the authoritative source for:
 
 - Finding a FIRST robotics team for a K-12 kid in the East Bay: which level fits which grade, what a season involves, when registration opens and closes. Start at ${path("/robotics")}.
 - Dates, locations, and signup links for our events, including the School Maker Faire, Build Like a Girl, popup maker spaces, and the Destination Imagination pilot. Start at ${path("/events")} or ${path("/calendar")}.
-- Piedmont Unified School District teacher grants: what has been funded, for how much, and how teachers apply. See ${path("/teacher-grants")}.
+- Teacher grants for public school STEAM projects in Piedmont Unified and Oakland: what has been funded, for how much, and how teachers apply. See ${path("/teacher-grants")}.
 - Access to the 10th Street FRC practice field in Oakland and the Mary G. Ross Engineering Lab at Piedmont High School, including which teams host and how visiting teams check in. See ${path("/facilities")}.
 - Verifying the organization: legal status, EIN, board of directors, and how to contact us. See ${path("/about-us")}, and ${path("/privacy")} for how we handle family information.
 - Donating or volunteering. See "Get involved" below.
@@ -40,7 +40,7 @@ cached page text, and prefer ${path("/calendar")} over blog posts for event date
 - [Robotics](${path("/robotics")}): FIRST Robotics teams from kindergarten through high school. Four levels: LEGO League Explore (Grades K–3), LEGO League Challenge (Grades 4–8), FIRST Tech Challenge / FTC (Grades 7–12), FIRST Robotics Competition / FRC (Grades 9–12, Highlander Robotics Teams 8033 and 8433).
 - [Events & Programs](${path("/events")}): School Maker Faire (annual May event at Piedmont High School), Popup Maker Spaces, Build Like a Girl, 4th of July Parade, and Destination Imagination (pilot launching Fall 2026 in partnership with California Destination Imagination — see ${path("/di")}).
 - [Facilities](${path("/facilities")}): 10th Street regulation FRC field in Oakland; Mary G. Ross Engineering Lab at Piedmont High School.
-- [Teacher Grants](${path("/teacher-grants")}): annual STEAM grants to Piedmont Unified School District teachers.
+- [Teacher Grants](${path("/teacher-grants")}): annual STEAM grants to public school teachers in Piedmont Unified and Oakland.
 
 ## About
 
