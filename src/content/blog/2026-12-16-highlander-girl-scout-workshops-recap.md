@@ -29,8 +29,6 @@ The two workshops build on each other. A nightlight is a circuit with one job. T
 
 This was a new workshop for Highlander Robotics, and the team is eager to teach it again. Keep an eye on our [calendar](/calendar) for the next round.
 
-## More for girls curious about robotics
-
-Next up is [Build Like a Girl](/events/build-like-a-girl) on Sunday, January 10, at the Piedmont High School Student Center. FTC Team 21483, Blinky Bots, runs the afternoon: a panel of girls and women who build robots, then a turn at the controls of a competition robot.
+## Ready for more robotics?
 
 For kids ready to join a team, our [robotics page](/robotics) covers every level, from LEGO League in elementary school through FTC and FRC in high school. You can find more about Highlander Robotics at [frc8033.com](https://frc8033.com).
