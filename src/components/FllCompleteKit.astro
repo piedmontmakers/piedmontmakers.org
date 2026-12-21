@@ -1,0 +1,32 @@
+---
+// "What a complete kit looks like" block for /fll-gear. Rendered twice on that
+// page, right above each branch's confirmation checkbox, so the photo and the
+// inventory link sit next to the promise that refers to them.
+import { link, asset } from "../lib/urls";
+import { KIT_PHOTO } from "../data/fll-gear";
+
+interface Props {
+  /** Unique per placement: the heading's id. */
+  id: string;
+}
+const { id } = Astro.props;
+const linkCls = "font-display font-semibold underline underline-offset-4 decoration-pm-red hover:text-pm-red";
+---
+
+<section class="space-y-3" aria-labelledby={id}>
+  <h2 id={id} class="font-display font-bold text-xl md:text-2xl tracking-tight text-pm-ink leading-tight">What a complete kit looks like</h2>
+  {KIT_PHOTO ? (
+    <a href={asset(KIT_PHOTO.full)} target="_blank" class="block">
+      <img src={asset(KIT_PHOTO.src)} alt={KIT_PHOTO.alt} loading="lazy" decoding="async" class="w-full rounded-2xl border-[3px] border-pm-ink" />
+      <span class="mt-1 block text-sm text-pm-ink/65">Tap to open full size.</span>
+    </a>
+  ) : (
+    <div class="flex aspect-[16/9] items-center justify-center rounded-2xl border-2 border-dashed border-pm-ink/30 bg-white px-6 text-center text-pm-ink/60">
+      Photo of a complete kit coming in January.
+    </div>
+  )}
+  <p class="text-pm-ink/80 leading-relaxed">
+    Every team inventories its kits, whatever your plan.
+    <a href={link("/fll-gear/inventory")} target="_blank" class={linkCls}>How to inventory your SPIKE kits →</a>
+  </p>
+</section>

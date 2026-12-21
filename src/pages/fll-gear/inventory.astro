@@ -1,0 +1,95 @@
+---
+// How to inventory a SPIKE kit, for every LEGO League Challenge team (keeping
+// kits or returning them). Linked from /fll-gear; noindex, not in the nav.
+// Steps and the checklist are Pat's (2026-12-20). Time-bound: retire with
+// /fll-gear (see src/data/fll-gear.ts).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Ribbon from "../../components/Ribbon.astro";
+import { asset } from "../../lib/urls";
+import { DATES, KIT_CHECKLIST, GEAR_PHOTOS, BUILDING_PARTS_IMG } from "../../data/fll-gear";
+
+const team = (n: number | string) => (typeof n === "number" ? String(n * 2) : n.split("-").map((x) => Number(x) * 2).join("-"));
+const step = "flex gap-4 rounded-2xl border-[3px] border-pm-ink bg-pm-paper px-5 py-5";
+const num = "font-display font-bold text-2xl text-pm-red leading-none pt-0.5";
+const head = "font-display font-bold text-xl tracking-tight text-pm-ink";
+const thumb = "size-12 shrink-0 rounded-md border border-pm-ink/10 bg-white object-contain";
+---
+
+<BaseLayout
+  title="How to Inventory Your SPIKE Kits — Piedmont Makers"
+  description="How LEGO League Challenge coaches check their SPIKE Prime kits at the end of the season."
+  noindex
+>
+  <section class="mx-auto max-w-7xl px-6 pt-10 md:pt-14 pb-20">
+    <div class="max-w-xl">
+      <Ribbon color="cyan">LEGO League Challenge</Ribbon>
+      <h1 class="mt-6 font-display font-bold text-pm-ink text-4xl md:text-5xl tracking-tight leading-[1.02]">
+        How to inventory your SPIKE kits
+      </h1>
+      <p class="mt-4 text-lg text-pm-ink/75 leading-relaxed">
+        Every team does this, whether you're keeping your kits or giving them back. It's about the electronics and wheels. You don't need to count bricks.
+      </p>
+
+      <figure class="mt-6">
+        <img src={asset(GEAR_PHOTOS.spike.src)} alt={GEAR_PHOTOS.spike.alt} loading="lazy" decoding="async" class="w-full rounded-2xl border-2 border-pm-ink/15 bg-white" />
+        <figcaption class="mt-2 text-sm text-pm-ink/65">A SPIKE kit is the yellow bin of robot parts plus the expansion parts that came with it.</figcaption>
+      </figure>
+
+      <ol class="mt-8 space-y-4">
+        <li class={step}>
+          <span aria-hidden="true" class={num}>1</span>
+          <div class="min-w-0 text-pm-ink/80 leading-relaxed">
+            <p class={head}>Take your robots completely apart.</p>
+            <p class="mt-1">Break every robot and attachment down into its parts, motors and sensors included.</p>
+          </div>
+        </li>
+
+        <li class={step}>
+          <span aria-hidden="true" class={num}>2</span>
+          <div class="min-w-0 w-full text-pm-ink/80 leading-relaxed">
+            <p class={head}>Check the electronics and wheels.</p>
+            <p class="mt-1">Each kit should have at least this much. Some kits have more, and that's fine.</p>
+            <table class="mt-3 w-full text-sm">
+              <thead>
+                <tr class="border-b-2 border-pm-ink/20 text-left font-display text-pm-ink">
+                  <th scope="col" class="py-1.5 pr-3" colspan="2">Part</th>
+                  <th scope="col" class="py-1.5 pr-3 text-right">Per kit</th>
+                  <th scope="col" class="py-1.5 text-right">Per team (2 kits)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {KIT_CHECKLIST.map((r) => (
+                  <tr class="border-b border-pm-ink/10 align-middle">
+                    <td class="py-1.5 pr-2 w-12"><img src={asset(r.img)} alt={r.alt} width="48" height="48" loading="lazy" decoding="async" class={thumb} /></td>
+                    <td class="py-1.5 pr-3">{r.part}</td>
+                    <td class="py-1.5 pr-3 text-right tabular-nums">{r.perKit}</td>
+                    <td class="py-1.5 text-right tabular-nums">{team(r.perKit)}</td>
+                  </tr>
+                ))}
+                <tr class="align-middle">
+                  <td class="py-1.5 pr-2 w-12"><img src={asset(BUILDING_PARTS_IMG.img)} alt={BUILDING_PARTS_IMG.alt} width="48" height="48" loading="lazy" decoding="async" class={thumb} /></td>
+                  <td class="py-1.5 pr-3">Building parts</td>
+                  <td class="py-1.5 pr-3 text-right" colspan="2">Plenty (no need to count)</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="mt-3">Most teams have two kits, so expect at least twice the per-kit numbers. Above all, check that you have <strong class="text-pm-ink">both hubs</strong>.</p>
+          </div>
+        </li>
+
+        <li class={step}>
+          <span aria-hidden="true" class={num}>3</span>
+          <div class="min-w-0 text-pm-ink/80 leading-relaxed">
+            <p class={head}>Pack it up, electronics on top.</p>
+            <p class="mt-1">Keep the pieces broken down and put the hubs, motors, sensors and wheels on top where they're easy to see.</p>
+            <p class="mt-2"><strong class="text-pm-ink">Don't sort or count the building parts.</strong> Really, it's busywork we don't need. We just need a big pile of building parts and all the electronics.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="mt-8 text-pm-ink/80 leading-relaxed">
+        <span class="font-display font-semibold text-pm-ink">Something missing or broken?</span> Report it on your team's gear form, using the link in your email, by {DATES.missingPartsDue}.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

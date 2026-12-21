@@ -1,0 +1,10 @@
+# Cloudflare Worker for /fll-gear. Deploy from this directory: see README.md.
+# Base and table IDs are set as dashboard vars (or `wrangler secret put`), not
+# here: this repo is public.
+name = "fll-gear-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://piedmontmakers.org,http://localhost:4321"
+FORM_MODE = "open"

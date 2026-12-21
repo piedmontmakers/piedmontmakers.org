@@ -1,0 +1,661 @@
+---
+// Per-team gear plan for LEGO League Challenge 2026-27 coaches. Reached only
+// by the tokened link in the coach email (/fll-gear?t=<token>); noindex and
+// unlinked from the nav. Data flow and the Airtable mapping are in
+// workers/fll-gear-api/README.md. Shared rules: src/lib/fll-gear.ts.
+//
+// Table and kit count are not asked: they come from the team's record.
+// Time-bound: retire after the 10th Street check-in day (see src/data/fll-gear.ts).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Ribbon from "../components/Ribbon.astro";
+import { link, asset } from "../lib/urls";
+import FllCompleteKit from "../components/FllCompleteKit.astro";
+import { DATES, PICKUP_WINDOWS, GEAR_PHOTOS } from "../data/fll-gear";
+
+const input =
+  "w-full min-w-0 border-2 border-pm-ink/30 focus:border-pm-ink focus:outline-none px-4 py-3 font-body bg-white text-pm-ink placeholder:text-pm-ink/40 aria-[invalid=true]:border-pm-red";
+const label = "block font-display font-semibold text-pm-ink";
+const legend = "font-display font-bold text-xl md:text-2xl tracking-tight text-pm-ink leading-tight";
+const choice =
+  "flex items-start gap-3 rounded-xl border-2 border-pm-ink/25 bg-white px-4 py-3 cursor-pointer has-[:checked]:border-pm-ink has-[:checked]:bg-pm-cream";
+const box = "mt-1 size-5 shrink-0 accent-pm-red";
+const card = "rounded-2xl border-[3px] border-pm-ink bg-pm-paper p-5 md:p-6";
+const linkCls = "font-display font-semibold underline underline-offset-4 decoration-pm-red hover:text-pm-red";
+const img = "w-full rounded-xl border-2 border-pm-ink/15 bg-white";
+const inventoryHref = link("/fll-gear/inventory");
+const reviewed = "I've reviewed how to inventory our kits.";
+---
+
+<BaseLayout
+  title="Team Gear Plan — Piedmont Makers"
+  description="LEGO League Challenge coaches: tell us your team's plan for its SPIKE kits and practice table."
+  noindex
+>
+  <script is:inline>
+    // Move the team token out of the address bar before analytics reads the
+    // URL, and keep it for this tab so a refresh still works.
+    (function () {
+      var url = new URL(window.location.href);
+      var t = url.searchParams.get("t");
+      if (t) {
+        sessionStorage.setItem("fll-gear-token", t);
+        url.searchParams.delete("t");
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    })();
+  </script>
+
+  <section class="mx-auto max-w-7xl px-6 pt-10 md:pt-14 pb-20">
+    <div class="max-w-xl">
+      <Ribbon color="red">LEGO League Challenge</Ribbon>
+      <h1 class="mt-6 font-display font-bold text-pm-ink text-4xl md:text-5xl tracking-tight leading-[1.02]">
+        Your team's gear plan
+      </h1>
+
+      <div id="gear-status" class="mt-6 text-lg text-pm-ink/75" role="status" aria-live="polite">Loading your team…</div>
+
+      <div id="gear-app" class="ph-no-capture" hidden>
+        <div class={`mt-6 ${card}`}>
+          <p class="font-display text-xs uppercase tracking-[0.18em] text-pm-ink/70">Team <span data-team="number"></span></p>
+          <p class="mt-1 font-display font-bold text-2xl tracking-tight text-pm-ink leading-tight" data-team="name"></p>
+          <p class="mt-1 text-pm-ink/75">Coaches: <span data-team="coaches"></span></p>
+          <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+            <dt class="font-display font-semibold text-pm-ink">SPIKE kits</dt>
+            <dd class="text-pm-ink/80" data-team="kits"></dd>
+            <dt class="font-display font-semibold text-pm-ink">Practice table</dt>
+            <dd class="text-pm-ink/80" data-team="table"></dd>
+          </dl>
+          <p class="mt-3 text-sm text-pm-ink/65 leading-relaxed">
+            Any coach can answer. Submitting again updates your team's answer until {DATES.responseDueShort}.
+          </p>
+          <p class="mt-2 text-sm font-semibold text-pm-ink" data-team="last" hidden></p>
+        </div>
+
+        <!-- ───── Form ───── -->
+        <form id="gear-form" class="mt-8 space-y-10" novalidate>
+          <fieldset class="space-y-4">
+            <legend class={legend}>Your contact info</legend>
+            <div>
+              <label for="responderName" class={label}>Name</label>
+              <input id="responderName" name="responderName" autocomplete="name" required class={`mt-1 ${input}`} />
+              <p class="field-error" data-error-for="responderName" hidden></p>
+            </div>
+            <div>
+              <label for="responderEmail" class={label}>Email</label>
+              <input id="responderEmail" name="responderEmail" type="email" autocomplete="email" inputmode="email" required class={`mt-1 ${input}`} />
+              <p class="field-error" data-error-for="responderEmail" hidden></p>
+            </div>
+            <div>
+              <label for="responderPhone" class={label}>Cell phone</label>
+              <input id="responderPhone" name="responderPhone" type="tel" autocomplete="tel" inputmode="tel" required class={`mt-1 ${input}`} />
+              <p class="mt-1 text-sm text-pm-ink/60">So we can reach you about your team's gear, including on pickup day.</p>
+              <p class="field-error" data-error-for="responderPhone" hidden></p>
+            </div>
+          </fieldset>
+
+          <!-- What's what: SPIKE kits vs mission models -->
+          <section class="space-y-5" aria-labelledby="whats-what">
+            <h2 id="whats-what" class={legend}>What's what</h2>
+            <div class={card}>
+              <p class="font-display font-bold text-lg text-pm-ink">SPIKE kits</p>
+              <p class="mt-1 text-pm-ink/80 leading-relaxed">
+                The <strong class="text-pm-ink">yellow bins</strong> with all the robot parts: hub, motors, sensors, wheels and building pieces. That includes the <strong class="text-pm-ink">expansion parts</strong> that came with the yellow bins. These are the league's, and this form is about them.
+              </p>
+              <img src={asset(GEAR_PHOTOS.spike.src)} alt={GEAR_PHOTOS.spike.alt} loading="lazy" decoding="async" class={`mt-3 ${img}`} />
+            </div>
+            <div class={card}>
+              <p class="font-display font-bold text-lg text-pm-ink">Mission models</p>
+              <p class="mt-1 text-pm-ink/80 leading-relaxed">
+                Everything your team built from the <strong class="text-pm-ink">long cardboard box</strong> that lived on the robot game table. These are <strong class="text-pm-ink">yours to keep</strong>, take apart for spare bricks, or give to a classroom.
+              </p>
+              <div class="mt-3 grid gap-3">
+                <img src={asset(GEAR_PHOTOS.missionBox.src)} alt={GEAR_PHOTOS.missionBox.alt} loading="lazy" decoding="async" class={img} />
+                <img src={asset(GEAR_PHOTOS.gameTable.src)} alt={GEAR_PHOTOS.gameTable.alt} loading="lazy" decoding="async" class={img} />
+              </div>
+            </div>
+          </section>
+
+          <fieldset>
+            <legend class={legend}>Will you coach a LEGO League Challenge team in {DATES.nextSeason}?</legend>
+            <div class="mt-4 space-y-2">
+              <label class={choice}><input type="radio" name="plan" value="keep" class={box} required /> <span>Yes, I'm coaching again</span></label>
+              <label class={choice}><input type="radio" name="plan" value="pickup" class={box} /> <span>No, or not sure yet</span></label>
+            </div>
+            <p class="field-error" data-error-for="plan" hidden></p>
+          </fieldset>
+
+          <!-- Keep branch -->
+          <div data-branch="keep" class="space-y-5" hidden>
+            <div class={card}>
+              <p class="font-display font-bold text-xl tracking-tight text-pm-ink">
+                <span data-collected="hide">Keep your table and kits through the off-season.</span>
+                <span data-collected="show" hidden>Keep your SPIKE kits through the off-season.</span>
+              </p>
+            </div>
+            <FllCompleteKit id="complete-kit-keep" />
+            <div>
+              <label class={choice}>
+                <input type="checkbox" name="inventoryCommitment" class={box} />
+                <span>{reviewed} I'll inventory them and tell you by {DATES.missingPartsDue} if anything is missing. If I don't, you'll assume our kits are complete.</span>
+              </label>
+              <p class="field-error" data-error-for="inventoryCommitment" hidden></p>
+            </div>
+
+            <fieldset>
+              <legend class={legend}>Report missing or broken parts</legend>
+              <p class="mt-2 text-sm text-pm-ink/65 leading-relaxed">
+                Electronics and wheels only, like a hub, motor, sensor or wheel. Optional for now: come back to this same link any time before {DATES.missingPartsDue} once you've done the inventory.
+              </p>
+              <div id="parts" class="mt-4 space-y-3"></div>
+              <button type="button" id="add-part" class="mt-3 font-display font-semibold text-pm-ink underline underline-offset-4 decoration-pm-red hover:text-pm-red cursor-pointer">
+                + Add a missing or broken part
+              </button>
+            </fieldset>
+          </div>
+
+          <!-- Pickup branch -->
+          <div data-branch="pickup" class="space-y-8" hidden>
+            <div class={card} data-collected="show" hidden>
+              <p class="font-display font-bold text-xl tracking-tight text-pm-ink">Bring your SPIKE kits to the check-in day at 10th Street.</p>
+              <p class="mt-2 text-pm-ink/75 leading-relaxed">
+                Your table is already with us, so there's no home pickup. Bring the kits to the check-in day at 3100 East 10th Street, Oakland. We'll email the date and hours.
+              </p>
+            </div>
+
+            <fieldset data-collected="hide">
+              <legend class={legend}>Pickup address</legend>
+              <p class="mt-2 text-sm text-pm-ink/65">We'll pick up your table and kits together on {DATES.pickupWeekend}.</p>
+              <div class="mt-4 space-y-2" data-onfile-block>
+                <label class={choice}>
+                  <input type="radio" name="useAddressOnFile" value="yes" class={box} />
+                  <span><span class="block font-semibold">This is correct</span><span class="block text-pm-ink/75" data-team="address"></span></span>
+                </label>
+                <label class={choice}><input type="radio" name="useAddressOnFile" value="no" class={box} /> <span>Use a different address</span></label>
+              </div>
+              <p class="mt-2 text-pm-ink/75" data-no-address hidden>We don't have a pickup address on file. Where should we go?</p>
+              <p class="field-error" data-error-for="useAddressOnFile" hidden></p>
+              <div class="mt-4 space-y-3" data-address-fields hidden>
+                <div>
+                  <label for="street" class={label}>Street address</label>
+                  <input id="street" name="street" autocomplete="address-line1" class={`mt-1 ${input}`} />
+                  <p class="field-error" data-error-for="street" hidden></p>
+                </div>
+                <div class="grid grid-cols-[1fr_8rem] gap-3">
+                  <div>
+                    <label for="city" class={label}>City</label>
+                    <input id="city" name="city" autocomplete="address-level2" class={`mt-1 ${input}`} />
+                    <p class="field-error" data-error-for="city" hidden></p>
+                  </div>
+                  <div>
+                    <label for="zip" class={label}>Zip</label>
+                    <input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" class={`mt-1 ${input}`} />
+                    <p class="field-error" data-error-for="zip" hidden></p>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset data-collected="hide">
+              <legend class={legend}>How should we pick up?</legend>
+              <div class="mt-4 space-y-2">
+                <label class={choice}><input type="radio" name="pickupMode" value="home" class={box} /> <span>Someone will be home</span></label>
+                <label class={choice}><input type="radio" name="pickupMode" value="leftOut" class={box} /> <span>I'll leave it out</span></label>
+              </div>
+              <p class="field-error" data-error-for="pickupMode" hidden></p>
+
+              <div data-mode="home" class="mt-5" hidden>
+                <p class={label} id="windows-label">Check every window that works</p>
+                <div class="mt-2 grid sm:grid-cols-2 gap-2" role="group" aria-labelledby="windows-label">
+                  {PICKUP_WINDOWS.map((w) => (
+                    <label class={choice}><input type="checkbox" name="windows" value={w.value} class={box} /> <span>{w.label}</span></label>
+                  ))}
+                </div>
+                <p class="field-error" data-error-for="windows" hidden></p>
+              </div>
+
+              <div data-mode="leftOut" class="mt-5 space-y-4" hidden>
+                <div>
+                  <label class={choice}>
+                    <input type="checkbox" name="leftOutConfirmed" class={box} />
+                    <span>Table and kits will be out by {DATES.leftOutBy}.</span>
+                  </label>
+                  <p class="field-error" data-error-for="leftOutConfirmed" hidden></p>
+                </div>
+                <div>
+                  <label for="leftOutLocation" class={label}>Where will we find it?</label>
+                  <textarea id="leftOutLocation" name="leftOutLocation" rows="2" placeholder="e.g. front porch, left of the door" class={`mt-1 ${input}`}></textarea>
+                  <p class="field-error" data-error-for="leftOutLocation" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <FllCompleteKit id="complete-kit-pickup" />
+            <div>
+              <label class={choice}>
+                <input type="checkbox" name="kitPhotoAck" class={box} />
+                <span data-collected="hide">{reviewed} I'll check them against the photo before pickup. If a kit is incomplete, it stays with me, and I'll complete it and drop it off at the check-in day at 10th Street.</span>
+                <span data-collected="show" hidden>{reviewed} I'll check them against the photo and bring them, complete, to the check-in day at 10th Street.</span>
+              </label>
+              <p class="field-error" data-error-for="kitPhotoAck" hidden></p>
+            </div>
+
+            <div data-collected="hide">
+              <label for="accessNotes" class={label}>Access notes <span class="font-normal text-pm-ink/60">(optional)</span></label>
+              <textarea id="accessNotes" name="accessNotes" rows="3" placeholder="Gate code, stairs, table assembled or folded" class={`mt-1 ${input}`}></textarea>
+            </div>
+          </div>
+
+          <div>
+            <div id="form-errors" class="mb-4 rounded-xl border-2 border-pm-red bg-white px-4 py-3 text-pm-ink" role="alert" tabindex="-1" hidden></div>
+            <button type="submit" class="ribbon bg-pm-red text-white text-base hover:bg-pm-red-deep transition-colors cursor-pointer disabled:opacity-60">
+              Send our plan →
+            </button>
+          </div>
+        </form>
+
+        <!-- ───── Confirmation / read-only ───── -->
+        <section id="gear-done" class="mt-8 space-y-6" tabindex="-1" hidden>
+          <div class={card}>
+            <p class="font-display text-xs uppercase tracking-[0.18em] text-pm-ink/70" data-done="eyebrow">Thank you</p>
+            <p class="mt-1 font-display font-bold text-2xl tracking-tight text-pm-ink leading-tight" data-done="headline"></p>
+            <p class="mt-3 text-pm-ink/80 leading-relaxed" data-done="date"></p>
+            <p class="mt-3">
+              <a href={inventoryHref} target="_blank" class={linkCls}>How to inventory your SPIKE kits →</a>
+            </p>
+          </div>
+          <div>
+            <h2 class={legend}>Your answer</h2>
+            <dl id="summary" class="mt-3 divide-y divide-pm-ink/10 border-y border-pm-ink/10"></dl>
+          </div>
+          <p class="text-pm-ink/75 leading-relaxed" data-done="edit-note"></p>
+          <button type="button" id="edit-again" class="ribbon bg-pm-ink text-white text-base hover:bg-pm-ink-soft transition-colors cursor-pointer">
+            Edit our answer
+          </button>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .field-error {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-pm-red-deep);
+  }
+</style>
+
+<script>
+  import { FLL_GEAR_API, DATES, PICKUP_WINDOWS, PLAN, PICKUP_MODE } from "../data/fll-gear";
+  import {
+    cleanAnswer,
+    emptyAnswer,
+    validateAnswer,
+    pickupAddress,
+    normalizePhone,
+    type GearAnswer,
+    type MissingPart,
+    type SubmitResult,
+    type TeamPrefill,
+  } from "../lib/fll-gear";
+
+  const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel)!;
+  const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll<T>(sel)];
+
+  const status = $("#gear-status");
+  const app = $("#gear-app");
+  const form = $<HTMLFormElement>("#gear-form");
+  const done = $("#gear-done");
+  const token = sessionStorage.getItem("fll-gear-token") ?? new URLSearchParams(location.search).get("t") ?? "";
+
+  // ───── API (real Worker, or the dev mock) ─────
+  async function getTeam(t: string): Promise<TeamPrefill | null> {
+    if (!FLL_GEAR_API && import.meta.env.DEV) return (await import("../lib/fll-gear-mock")).mockGetTeam(t);
+    const res = await fetch(`${FLL_GEAR_API}/team?t=${encodeURIComponent(t)}`);
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`team ${res.status}`);
+    return res.json();
+  }
+
+  async function submit(t: string, answer: GearAnswer): Promise<SubmitResult> {
+    if (!FLL_GEAR_API && import.meta.env.DEV) return (await import("../lib/fll-gear-mock")).mockSubmit(t, { ...answer });
+    const res = await fetch(`${FLL_GEAR_API}/submit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ t, answer }),
+    });
+    if (res.status >= 500) return { ok: false, error: "server" };
+    return res.json();
+  }
+
+  let prefill: TeamPrefill;
+  const collected = () => Boolean(prefill?.onFile.tableCollected);
+  const kitsText = (n: number) => `${n} kit${n === 1 ? "" : "s"} on file`;
+  const tableText = () =>
+    collected()
+      ? `Collected ${DATES.tableCollected} for the tournament, now in league storage`
+      : prefill.onFile.hasTable
+        ? "With your team"
+        : "None on file";
+
+  // ───── Reading and writing the form ─────
+  const radio = (name: string) => $$<HTMLInputElement>(`input[name="${name}"]`).find((i) => i.checked)?.value ?? "";
+  const setRadio = (name: string, value: string) => $$<HTMLInputElement>(`input[name="${name}"]`).forEach((i) => (i.checked = i.value === value));
+  const checked = (name: string) => $<HTMLInputElement>(`input[name="${name}"]`).checked;
+  const val = (name: string) => (form.elements.namedItem(name) as HTMLInputElement).value;
+  const setVal = (name: string, v: string) => ((form.elements.namedItem(name) as HTMLInputElement).value = v);
+
+  function readParts(): MissingPart[] {
+    return $$(".part-row").map((row) => ({
+      part: $<HTMLInputElement>('[name="partName"]', row).value.trim(),
+      qty: Number($<HTMLInputElement>('[name="partQty"]', row).value) || 1,
+      notes: $<HTMLInputElement>('[name="partNotes"]', row).value.trim(),
+    }));
+  }
+
+  function readForm(): GearAnswer {
+    return cleanAnswer(
+      {
+        responderName: val("responderName"),
+        responderEmail: val("responderEmail"),
+        responderPhone: val("responderPhone"),
+        plan: radio("plan"),
+        inventoryCommitment: checked("inventoryCommitment"),
+        missingParts: readParts(),
+        useAddressOnFile: prefill.onFile.hostAddress ? radio("useAddressOnFile") === "yes" : false,
+        street: val("street"),
+        city: val("city"),
+        zip: val("zip"),
+        pickupMode: radio("pickupMode"),
+        windows: $$<HTMLInputElement>('input[name="windows"]:checked').map((i) => i.value),
+        leftOutConfirmed: checked("leftOutConfirmed"),
+        leftOutLocation: val("leftOutLocation"),
+        accessNotes: val("accessNotes"),
+        kitPhotoAck: checked("kitPhotoAck"),
+      },
+      prefill.onFile,
+    );
+  }
+
+  function fillForm(a: GearAnswer) {
+    setVal("responderName", a.responderName);
+    setVal("responderEmail", a.responderEmail);
+    setVal("responderPhone", a.responderPhone);
+    setRadio("plan", a.plan);
+    $<HTMLInputElement>('input[name="inventoryCommitment"]').checked = a.inventoryCommitment;
+    $("#parts").replaceChildren();
+    a.missingParts.forEach(addPart);
+    // A saved pickup answer with a typed address reopens on "different address".
+    const onFile = Boolean(prefill.onFile.hostAddress) && (a.useAddressOnFile || a.plan !== "pickup");
+    setRadio("useAddressOnFile", onFile ? "yes" : "no");
+    setVal("street", a.street);
+    setVal("city", a.city);
+    setVal("zip", a.zip);
+    setRadio("pickupMode", a.pickupMode);
+    $$<HTMLInputElement>('input[name="windows"]').forEach((i) => (i.checked = a.windows.includes(i.value)));
+    $<HTMLInputElement>('input[name="leftOutConfirmed"]').checked = a.leftOutConfirmed;
+    setVal("leftOutLocation", a.leftOutLocation);
+    setVal("accessNotes", a.accessNotes);
+    $<HTMLInputElement>('input[name="kitPhotoAck"]').checked = a.kitPhotoAck;
+    syncBranches();
+  }
+
+  // ───── Missing-parts rows ─────
+  let partSeq = 0;
+  function addPart(p?: MissingPart) {
+    const n = ++partSeq;
+    const row = document.createElement("div");
+    row.className = "part-row grid grid-cols-[1fr_5rem] gap-2 rounded-xl border-2 border-pm-ink/15 bg-white p-3";
+    const field = (name: string, text: string, attrs: Record<string, string>, span = "") => {
+      const wrap = document.createElement("div");
+      if (span) wrap.className = span;
+      const l = document.createElement("label");
+      l.className = "block text-sm font-display font-semibold text-pm-ink";
+      l.htmlFor = `${name}-${n}`;
+      l.textContent = text;
+      const i = document.createElement("input");
+      i.id = `${name}-${n}`;
+      i.name = name;
+      i.className = "mt-1 w-full min-w-0 border-2 border-pm-ink/30 focus:border-pm-ink focus:outline-none px-3 py-2 bg-white";
+      Object.entries(attrs).forEach(([k, v]) => i.setAttribute(k, v));
+      wrap.append(l, i);
+      return wrap;
+    };
+    row.append(
+      field("partName", "Part", { placeholder: "e.g. distance sensor", value: p?.part ?? "" }),
+      field("partQty", "How many", { type: "number", min: "1", max: "999", inputmode: "numeric", value: String(p?.qty ?? 1) }),
+      field("partNotes", "Missing or broken? Any notes", { value: p?.notes ?? "" }, "col-span-2"),
+    );
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "col-span-2 justify-self-start text-sm font-display font-semibold text-pm-ink/70 underline underline-offset-4 hover:text-pm-red cursor-pointer";
+    remove.textContent = "Remove this part";
+    remove.addEventListener("click", () => row.remove());
+    row.append(remove);
+    $("#parts").append(row);
+    return row;
+  }
+  $("#add-part").addEventListener("click", () => $<HTMLInputElement>("input", addPart()).focus());
+
+  // ───── Branching ─────
+  function syncBranches() {
+    const plan = radio("plan");
+    $$("[data-branch]").forEach((el) => (el.hidden = el.dataset.branch !== plan));
+    const mode = radio("pickupMode");
+    $$("[data-mode]").forEach((el) => (el.hidden = el.dataset.mode !== mode));
+    $$("[data-collected]").forEach((el) => (el.hidden = (el.dataset.collected === "show") !== collected()));
+    const onFile = Boolean(prefill?.onFile.hostAddress);
+    $("[data-onfile-block]").hidden = !onFile;
+    $("[data-no-address]").hidden = onFile;
+    $("[data-address-fields]").hidden = onFile && radio("useAddressOnFile") !== "no";
+  }
+  form.addEventListener("change", syncBranches);
+
+  // ───── Errors ─────
+  const LABELS: Record<string, string> = {
+    responderName: "Name", responderEmail: "Email", responderPhone: "Cell phone", plan: "Coaching again",
+    inventoryCommitment: "Inventory checkbox", useAddressOnFile: "Pickup address", street: "Street address", city: "City",
+    zip: "Zip", pickupMode: "How should we pick up", windows: "Pickup windows", leftOutConfirmed: "8 AM checkbox",
+    leftOutLocation: "Where we'll find it", kitPhotoAck: "Kit check checkbox",
+  };
+
+  function showErrors(errors: Record<string, string>) {
+    $$<HTMLElement>("[data-error-for]").forEach((p) => {
+      const name = p.dataset.errorFor!;
+      const msg = errors[name];
+      p.hidden = !msg;
+      p.textContent = msg ?? "";
+      p.id = `err-${name}`;
+      $$<HTMLInputElement>(`[name="${name}"]`).forEach((i) => {
+        if (msg) {
+          i.setAttribute("aria-invalid", "true");
+          i.setAttribute("aria-describedby", p.id);
+        } else {
+          i.removeAttribute("aria-invalid");
+          i.removeAttribute("aria-describedby");
+        }
+      });
+    });
+    const box = $("#form-errors");
+    const keys = Object.keys(errors);
+    box.hidden = keys.length === 0;
+    if (keys.length) {
+      box.replaceChildren();
+      const head = document.createElement("p");
+      head.className = "font-display font-bold";
+      head.textContent = keys.length === 1 ? "One thing to fix:" : `${keys.length} things to fix:`;
+      const list = document.createElement("ul");
+      list.className = "mt-1 list-disc pl-5 text-sm";
+      keys.forEach((k) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = "#";
+        a.className = "underline underline-offset-2";
+        a.textContent = `${LABELS[k] ?? k}: ${errors[k]}`;
+        a.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          $<HTMLInputElement>(`[name="${k}"]`)?.focus();
+        });
+        li.append(a);
+        list.append(li);
+      });
+      box.append(head, list);
+      box.focus();
+    }
+  }
+
+  // ───── Confirmation / summary ─────
+  const windowLabel = (v: string) => PICKUP_WINDOWS.find((w) => w.value === v)?.label ?? v;
+  const fmtWhen = (iso: string) =>
+    new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+
+  function renderSummary(a: GearAnswer) {
+    const rows: [string, string][] = [
+      ["Answered by", `${a.responderName} (${a.responderEmail})`],
+      ["Phone", normalizePhone(a.responderPhone) ?? a.responderPhone],
+      ["SPIKE kits", kitsText(a.kitCount)],
+      ["Practice table", tableText()],
+      [
+        "Plan",
+        a.plan === "keep"
+          ? `${collected() ? PLAN.keepKits : PLAN.keep}: coaching again`
+          : collected()
+            ? "Bring kits to the 10th Street check-in day"
+            : `${PLAN.pickup}: pickup ${DATES.pickupWeekend}`,
+      ],
+    ];
+    if (a.plan === "keep") {
+      rows.push(["Inventory by " + DATES.missingPartsDue, a.inventoryCommitment ? "Yes" : "No"]);
+      rows.push([
+        "Missing parts",
+        a.missingParts.length ? a.missingParts.map((p) => `${p.part || "?"} × ${p.qty}${p.notes ? ` (${p.notes})` : ""}`).join("; ") : "None reported yet",
+      ]);
+    } else if (!collected()) {
+      rows.push(["Pickup address", pickupAddress(a, prefill.onFile.hostAddress)]);
+      rows.push([
+        "Pickup",
+        a.pickupMode === "home"
+          ? `${PICKUP_MODE.home}: ${a.windows.map(windowLabel).join(", ")}`
+          : `Left out by ${DATES.leftOutBy}: ${a.leftOutLocation}`,
+      ]);
+      if (a.accessNotes) rows.push(["Access notes", a.accessNotes]);
+    }
+    $("#summary").replaceChildren(
+      ...rows.map(([k, v]) => {
+        const div = document.createElement("div");
+        div.className = "grid grid-cols-[9rem_1fr] gap-3 py-2 text-sm";
+        const dt = document.createElement("dt");
+        dt.className = "font-display font-semibold text-pm-ink";
+        dt.textContent = k;
+        const dd = document.createElement("dd");
+        dd.className = "text-pm-ink/80 break-words";
+        dd.textContent = v;
+        div.append(dt, dd);
+        return div;
+      }),
+    );
+  }
+
+  function showDone(a: GearAnswer, readonly = false) {
+    renderSummary(a);
+    const keep = a.plan === "keep";
+    $('[data-done="eyebrow"]').textContent = readonly ? "Saved answer" : "Thank you";
+    $('[data-done="headline"]').textContent = keep
+      ? collected() ? "You're keeping your SPIKE kits." : "You're keeping your table and kits."
+      : collected() ? "Bring your kits to the 10th Street check-in day." : "We'll pick up your table and kits.";
+    $('[data-done="date"]').textContent = keep
+      ? `Inventory your kits and report anything missing by ${DATES.missingPartsDue}, using this same link. If we don't hear from you, we'll assume your kits are complete.`
+      : collected()
+        ? "We'll email the check-in day's date and hours. Inventory your kits first, and bring them complete to 3100 East 10th Street, Oakland."
+        : `Save the date: ${DATES.pickupWeekend}. Inventory your kits before then. A kit that's incomplete at pickup stays with you, to complete and drop off at the 10th Street check-in day.`;
+    $('[data-done="edit-note"]').textContent = readonly
+      ? "The form is closed for changes. To change something, reply to the gear plan email."
+      : "Need to change something? Open the same link from your email. Submitting again updates your team's answer.";
+    $("#edit-again").hidden = readonly;
+    form.hidden = true;
+    done.hidden = false;
+    done.focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  $("#edit-again").addEventListener("click", () => {
+    done.hidden = true;
+    form.hidden = false;
+    $<HTMLInputElement>("#responderName").focus();
+  });
+
+  // ───── Submit ─────
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const answer = readForm();
+    const errors = validateAnswer(answer, prefill.onFile);
+    showErrors(errors);
+    if (Object.keys(errors).length) return;
+    const button = $<HTMLButtonElement>('button[type="submit"]', form);
+    button.disabled = true;
+    button.textContent = "Sending…";
+    try {
+      const res = await submit(token, answer);
+      if (res.ok) {
+        prefill.answer = res.answer;
+        prefill.lastSubmitted = res.lastSubmitted;
+        showLast();
+        showDone(res.answer);
+      } else if (res.error === "invalid") {
+        showErrors(res.fields);
+      } else {
+        showErrors({
+          plan:
+            res.error === "readonly"
+              ? "The form is closed for changes. Reply to the gear plan email instead."
+              : "We couldn't save that. Try again in a minute, or reply to the gear plan email.",
+        });
+      }
+    } catch {
+      showErrors({ plan: "We couldn't reach the server. Check your connection and try again." });
+    } finally {
+      button.disabled = false;
+      button.textContent = "Send our plan →";
+    }
+  });
+
+  function showLast() {
+    const el = $('[data-team="last"]');
+    if (prefill.answer && prefill.lastSubmitted) {
+      el.textContent = `Last answered ${fmtWhen(prefill.lastSubmitted)} by ${prefill.answer.responderName}.`;
+      el.hidden = false;
+    }
+  }
+
+  // ───── Load ─────
+  function fail(message: string) {
+    status.textContent = message;
+    status.setAttribute("role", "alert");
+  }
+
+  (async () => {
+    if (!token) return fail("This page needs your team's link from the gear plan email. Open the link in that email and you'll land on your team's form.");
+    if (!FLL_GEAR_API && !import.meta.env.DEV) return fail("The gear plan form isn't open yet. Check back soon.");
+    let data: TeamPrefill | null;
+    try {
+      data = await getTeam(token);
+    } catch {
+      return fail("We couldn't load your team just now. Refresh to try again, or reply to the gear plan email.");
+    }
+    if (!data) return fail("We don't recognize that link. Open the link in your team's gear plan email, or reply to that email for help.");
+    prefill = data;
+    $('[data-team="number"]').textContent = data.team.number;
+    $('[data-team="name"]').textContent = data.team.name;
+    $('[data-team="coaches"]').textContent = data.team.coaches.join(", ");
+    $('[data-team="address"]').textContent = data.onFile.hostAddress;
+    $('[data-team="kits"]').textContent = kitsText(data.onFile.totalKits);
+    $('[data-team="table"]').textContent = tableText();
+    showLast();
+    if (data.mode === "readonly" && !data.answer) return fail("The gear plan form is closed. Reply to the gear plan email and we'll sort it out.");
+    status.hidden = true;
+    app.hidden = false;
+    if (data.mode === "readonly") return showDone(data.answer!, true);
+    fillForm(data.answer ?? emptyAnswer(data.onFile));
+  })();
+</script>
