@@ -50,12 +50,15 @@ export const PICKUP_WINDOWS = [
 ] as const;
 
 /**
- * Reference photo of a complete SPIKE Prime set and expansion set, laid out.
- * Null until Pat sends it; the form then shows a "we'll send a photo" line.
- * When it arrives: put a ~1200px-wide JPEG at public/img/robotics/ and a
- * full-size one beside it, then fill these in.
+ * Reference photo of a complete SPIKE kit (Pat, 2026-12-21). One 1152x864 file
+ * serves both the inline image and the tap-to-open full size. Set to null to
+ * show the "photo coming" placeholder instead.
  */
-export const KIT_PHOTO: null | { src: string; full: string; alt: string } = null;
+export const KIT_PHOTO: null | { src: string; full: string; alt: string } = {
+  src: "/img/robotics/fll-gear/complete-kit.jpg",
+  full: "/img/robotics/fll-gear/complete-kit.jpg",
+  alt: "A complete SPIKE Prime kit: the yellow bin with its lid off, holding the yellow hub, sensors, wheels and building parts, with four motors lined up in front of it.",
+};
 
 /**
  * Electronics and wheels to check in each SPIKE kit (Pat, 2026-12-20). These are
