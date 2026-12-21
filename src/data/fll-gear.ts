@@ -31,6 +31,16 @@ export const DATES = {
   tableCollected: "December 2",
 };
 
+/**
+ * FIRST's Nov 18, 2026 announcement of its next K-8 program (partners:
+ * Qualcomm/Arduino, REV Robotics, Walt Disney Imagineering). Linked from the
+ * form's "coaching again?" note, which reflects the board's Dec 15, 2026 plan
+ * to stay with FIRST in 2027-28 ("Piedmont Makers Robotics: 2027+ League
+ * Options" in the board Drive).
+ */
+export const FIRST_NEXT_SEASON_URL =
+  "https://www.firstinspires.org/about/press-room/first-and-qualcomm-technologies-inc.-launch-next-generation-of-k-8-robotics-education";
+
 /** Single-select option names in Gear Plan 2026-27. Keep in step with the volunteers app's src/server/gear-plan/service.ts. */
 export const PLAN = {
   keep: "Keep both",

@@ -10,7 +10,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Ribbon from "../components/Ribbon.astro";
 import { link, asset } from "../lib/urls";
 import FllCompleteKit from "../components/FllCompleteKit.astro";
-import { DATES, PICKUP_WINDOWS, GEAR_PHOTOS } from "../data/fll-gear";
+import { DATES, PICKUP_WINDOWS, GEAR_PHOTOS, FIRST_NEXT_SEASON_URL } from "../data/fll-gear";
 
 const input =
   "w-full min-w-0 border-2 border-pm-ink/30 focus:border-pm-ink focus:outline-none px-4 py-3 font-body bg-white text-pm-ink placeholder:text-pm-ink/40 aria-[invalid=true]:border-pm-red";
@@ -117,6 +117,10 @@ const reviewed = "I've reviewed how to inventory our kits.";
 
           <fieldset>
             <legend class={legend}>Will you coach a LEGO League Challenge team in {DATES.nextSeason}?</legend>
+            <p class="mt-2 text-sm text-pm-ink/70 leading-relaxed">
+              <span class="font-display font-semibold text-pm-ink">Still deciding?</span> Our tentative plan for {DATES.nextSeason} stays with <em>FIRST</em>: same SPIKE Prime kits, same 4' x 8' game table, and a very similar season. The main change is new mission models, which <em>FIRST</em> hasn't released yet. Its new program is built with Walt Disney Imagineering (games and themes) and REV Robotics (robot hardware).
+              <a href={FIRST_NEXT_SEASON_URL} target="_blank" rel="noopener" class={linkCls}>FIRST's announcement →</a>
+            </p>
             <div class="mt-4 space-y-2">
               <label class={choice}><input type="radio" name="plan" value="keep" class={box} required /> <span>Yes, I'm coaching again</span></label>
               <label class={choice}><input type="radio" name="plan" value="pickup" class={box} /> <span>No, or not sure yet</span></label>
