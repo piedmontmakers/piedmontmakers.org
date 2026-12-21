@@ -30,6 +30,11 @@ export interface GearAnswer {
   street: string;
   city: string;
   zip: string;
+  /** Who to reach at a different pickup address (required when the address changes). */
+  contactFirst: string;
+  contactLast: string;
+  contactPhone: string;
+  contactEmail: string;
   pickupMode: PickupMode | "";
   windows: string[];
   leftOutConfirmed: boolean;
@@ -40,6 +45,8 @@ export interface GearAnswer {
 
 export interface OnFile {
   hostAddress: string;
+  /** The table host's name as recorded ("First Last"); shown beside the address. */
+  hostName: string;
   totalKits: number;
   /** Has a practice table at home (false for Table collected teams). */
   hasTable: boolean;
@@ -83,6 +90,10 @@ export function emptyAnswer(onFile?: OnFile): GearAnswer {
     street: "",
     city: "",
     zip: "",
+    contactFirst: "",
+    contactLast: "",
+    contactPhone: "",
+    contactEmail: "",
     pickupMode: "",
     windows: [],
     leftOutConfirmed: false,
@@ -139,6 +150,10 @@ export function cleanAnswer(input: Record<string, unknown>, onFile: OnFile): Gea
       out.street = clip(a.street, 200);
       out.city = clip(a.city, 80);
       out.zip = clip(a.zip, 10);
+      out.contactFirst = clip(a.contactFirst, 60);
+      out.contactLast = clip(a.contactLast, 60);
+      out.contactPhone = clip(a.contactPhone, 30);
+      out.contactEmail = clip(a.contactEmail, 200).toLowerCase();
     }
     out.pickupMode = a.pickupMode === "home" || a.pickupMode === "leftOut" ? a.pickupMode : "";
     if (out.pickupMode === "home") {
@@ -179,6 +194,10 @@ export function validateAnswer(a: GearAnswer, onFile: Pick<OnFile, "hostAddress"
       if (!a.street) e.street = "Add the street address.";
       if (!a.city) e.city = "Add the city.";
       if (!ZIP.test(a.zip)) e.zip = "Add a 5-digit zip code.";
+      if (!a.contactFirst) e.contactFirst = "Add the contact's first name.";
+      if (!a.contactLast) e.contactLast = "Add the contact's last name.";
+      if (!normalizePhone(a.contactPhone)) e.contactPhone = "Add the contact's 10-digit phone number.";
+      if (!EMAIL.test(a.contactEmail)) e.contactEmail = "Add the contact's email.";
     }
     if (!a.pickupMode) e.pickupMode = "Choose how we should pick up.";
     if (a.pickupMode === "home" && a.windows.length === 0) e.windows = "Check at least one window.";

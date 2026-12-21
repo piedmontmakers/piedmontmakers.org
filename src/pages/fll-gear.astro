@@ -168,7 +168,7 @@ const reviewed = "I've reviewed how to inventory our kits.";
               <div class="mt-4 space-y-2" data-onfile-block>
                 <label class={choice}>
                   <input type="radio" name="useAddressOnFile" value="yes" class={box} />
-                  <span><span class="block font-semibold">This is correct</span><span class="block text-pm-ink/75" data-team="address"></span></span>
+                  <span><span class="block font-semibold">This is correct</span><span class="block text-pm-ink/75" data-team="address"></span><span class="block text-pm-ink/75" data-team="host" hidden></span></span>
                 </label>
                 <label class={choice}><input type="radio" name="useAddressOnFile" value="no" class={box} /> <span>Use a different address</span></label>
               </div>
@@ -190,6 +190,32 @@ const reviewed = "I've reviewed how to inventory our kits.";
                     <label for="zip" class={label}>Zip</label>
                     <input id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" class={`mt-1 ${input}`} />
                     <p class="field-error" data-error-for="zip" hidden></p>
+                  </div>
+                </div>
+                <div class="pt-3 space-y-3" role="group" aria-labelledby="contact-label">
+                  <p id="contact-label" class={label}>Contact at this address</p>
+                  <p class="-mt-2 text-sm text-pm-ink/60">Who should our driver reach on pickup day?</p>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label for="contactFirst" class={label}>First name</label>
+                      <input id="contactFirst" name="contactFirst" autocomplete="off" class={`mt-1 ${input}`} />
+                      <p class="field-error" data-error-for="contactFirst" hidden></p>
+                    </div>
+                    <div>
+                      <label for="contactLast" class={label}>Last name</label>
+                      <input id="contactLast" name="contactLast" autocomplete="off" class={`mt-1 ${input}`} />
+                      <p class="field-error" data-error-for="contactLast" hidden></p>
+                    </div>
+                  </div>
+                  <div>
+                    <label for="contactPhone" class={label}>Phone</label>
+                    <input id="contactPhone" name="contactPhone" type="tel" inputmode="tel" autocomplete="off" class={`mt-1 ${input}`} />
+                    <p class="field-error" data-error-for="contactPhone" hidden></p>
+                  </div>
+                  <div>
+                    <label for="contactEmail" class={label}>Email</label>
+                    <input id="contactEmail" name="contactEmail" type="email" inputmode="email" autocomplete="off" class={`mt-1 ${input}`} />
+                    <p class="field-error" data-error-for="contactEmail" hidden></p>
                   </div>
                 </div>
               </div>
@@ -367,6 +393,10 @@ const reviewed = "I've reviewed how to inventory our kits.";
         street: val("street"),
         city: val("city"),
         zip: val("zip"),
+        contactFirst: val("contactFirst"),
+        contactLast: val("contactLast"),
+        contactPhone: val("contactPhone"),
+        contactEmail: val("contactEmail"),
         pickupMode: radio("pickupMode"),
         windows: $$<HTMLInputElement>('input[name="windows"]:checked').map((i) => i.value),
         leftOutConfirmed: checked("leftOutConfirmed"),
@@ -392,6 +422,10 @@ const reviewed = "I've reviewed how to inventory our kits.";
     setVal("street", a.street);
     setVal("city", a.city);
     setVal("zip", a.zip);
+    setVal("contactFirst", a.contactFirst);
+    setVal("contactLast", a.contactLast);
+    setVal("contactPhone", a.contactPhone);
+    setVal("contactEmail", a.contactEmail);
     setRadio("pickupMode", a.pickupMode);
     $$<HTMLInputElement>('input[name="windows"]').forEach((i) => (i.checked = a.windows.includes(i.value)));
     $<HTMLInputElement>('input[name="leftOutConfirmed"]').checked = a.leftOutConfirmed;
@@ -456,7 +490,8 @@ const reviewed = "I've reviewed how to inventory our kits.";
   const LABELS: Record<string, string> = {
     responderName: "Name", responderEmail: "Email", responderPhone: "Cell phone", plan: "Coaching again",
     inventoryCommitment: "Inventory checkbox", useAddressOnFile: "Pickup address", street: "Street address", city: "City",
-    zip: "Zip", pickupMode: "How should we pick up", windows: "Pickup windows", leftOutConfirmed: "8 AM checkbox",
+    zip: "Zip", contactFirst: "Contact first name", contactLast: "Contact last name", contactPhone: "Contact phone",
+    contactEmail: "Contact email", pickupMode: "How should we pick up", windows: "Pickup windows", leftOutConfirmed: "8 AM checkbox",
     leftOutLocation: "Where we'll find it", kitPhotoAck: "Kit check checkbox",
   };
 
@@ -533,6 +568,10 @@ const reviewed = "I've reviewed how to inventory our kits.";
       ]);
     } else if (!collected()) {
       rows.push(["Pickup address", pickupAddress(a, prefill.onFile.hostAddress)]);
+      if (a.useAddressOnFile && prefill.onFile.hostName) rows.push(["Table host", prefill.onFile.hostName]);
+      if (!a.useAddressOnFile) {
+        rows.push(["Pickup contact", `${a.contactFirst} ${a.contactLast}, ${normalizePhone(a.contactPhone) ?? a.contactPhone}, ${a.contactEmail}`]);
+      }
       rows.push([
         "Pickup",
         a.pickupMode === "home"
@@ -649,6 +688,8 @@ const reviewed = "I've reviewed how to inventory our kits.";
     $('[data-team="name"]').textContent = data.team.name;
     $('[data-team="coaches"]').textContent = data.team.coaches.join(", ");
     $('[data-team="address"]').textContent = data.onFile.hostAddress;
+    $('[data-team="host"]').textContent = data.onFile.hostName ? `Host: ${data.onFile.hostName}` : "";
+    $('[data-team="host"]').hidden = !data.onFile.hostName;
     $('[data-team="kits"]').textContent = kitsText(data.onFile.totalKits);
     $('[data-team="table"]').textContent = tableText();
     showLast();

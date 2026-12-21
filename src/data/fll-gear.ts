@@ -21,8 +21,8 @@ export const FLL_GEAR_API: string =
   import.meta.env.PUBLIC_FLL_GEAR_API ?? (import.meta.env.DEV ? "" : "https://volunteers-phi.vercel.app/api/gear-plan");
 
 export const DATES = {
-  responseDue: "Wednesday, December 23",
-  responseDueShort: "Wednesday 12/23",
+  responseDue: "Thursday, December 31",
+  responseDueShort: "Thursday 12/31",
   missingPartsDue: "January 15",
   pickupWeekend: "January 23-24",
   leftOutBy: "Saturday 1/23 at 8:00 AM",

@@ -14,22 +14,22 @@ const TEAMS: Record<string, Omit<TeamPrefill, "answer" | "lastSubmitted">> = {
   demo: {
     mode: "open",
     team: { number: "00000", name: "Demo Bricks", coaches: ["Sample Coach", "Second Coach"] },
-    onFile: { hostAddress: "100 Example Ave, Piedmont, CA 94611", totalKits: 2, hasTable: true, tableCollected: false },
+    onFile: { hostAddress: "100 Example Ave, Piedmont, CA 94611", hostName: "Sample Host", totalKits: 2, hasTable: true, tableCollected: false },
   },
   "demo-noaddr": {
     mode: "open",
     team: { number: "00001", name: "Demo No Address", coaches: ["Sample Coach"] },
-    onFile: { hostAddress: "", totalKits: 1, hasTable: false, tableCollected: false },
+    onFile: { hostAddress: "", hostName: "", totalKits: 1, hasTable: false, tableCollected: false },
   },
   "demo-readonly": {
     mode: "readonly",
     team: { number: "00002", name: "Demo Closed", coaches: ["Sample Coach"] },
-    onFile: { hostAddress: "100 Example Ave, Piedmont, CA 94611", totalKits: 2, hasTable: true, tableCollected: false },
+    onFile: { hostAddress: "100 Example Ave, Piedmont, CA 94611", hostName: "Sample Host", totalKits: 2, hasTable: true, tableCollected: false },
   },
   "demo-collected": {
     mode: "open",
     team: { number: "00003", name: "Demo Table Collected", coaches: ["Sample Coach"] },
-    onFile: { hostAddress: "100 Example Ave, Piedmont, CA 94611", totalKits: 2, hasTable: false, tableCollected: true },
+    onFile: { hostAddress: "100 Example Ave, Piedmont, CA 94611", hostName: "Sample Host", totalKits: 2, hasTable: false, tableCollected: true },
   },
 };
 
