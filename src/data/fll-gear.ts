@@ -50,14 +50,14 @@ export const PICKUP_WINDOWS = [
 ] as const;
 
 /**
- * Reference photo of a complete SPIKE kit (Pat, 2026-12-21). One 1152x864 file
+ * Reference photo of a complete SPIKE kit, everything in the bin (Pat, 2026-12-21). One 1152x864 file
  * serves both the inline image and the tap-to-open full size. Set to null to
  * show the "photo coming" placeholder instead.
  */
 export const KIT_PHOTO: null | { src: string; full: string; alt: string } = {
-  src: "/img/robotics/fll-gear/complete-kit.jpg",
-  full: "/img/robotics/fll-gear/complete-kit.jpg",
-  alt: "A complete SPIKE Prime kit: the yellow bin with its lid off, holding the yellow hub, sensors, wheels and building parts, with four motors lined up in front of it.",
+  src: "/img/robotics/fll-gear/complete-kit-packed.jpg",
+  full: "/img/robotics/fll-gear/complete-kit-packed.jpg",
+  alt: "A complete SPIKE Prime kit packed in its yellow bin with the lid off: building parts underneath, and the yellow hub, motors, sensors and wheels on top.",
 };
 
 /**
