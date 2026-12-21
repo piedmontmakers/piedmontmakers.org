@@ -4,19 +4,21 @@
 // /fll-gear/inventory (kit inventory instructions for teams that keep gear).
 //
 // Answers are written to the "Gear Plan 2026-27" table in the FLL-C 2026-27
-// Airtable base by the fll-gear-api Worker (workers/fll-gear-api/). The site
-// itself never holds an Airtable token.
+// Airtable base by the gear plan API, which lives in the Makers Volunteers app
+// on Vercel (piedmontmakers/volunteers: src/server/gear-plan/, notes in
+// docs/gear-plan-api.md). The site itself never holds an Airtable token.
 //
 // Time-bound: retire both pages after the 10th Street check-in day (date set
 // after the Jan 23-24, 2027 pickup weekend).
 
 /**
- * Base URL of the fll-gear-api Worker, set at build time with the
- * PUBLIC_FLL_GEAR_API env var. Unset in `npm run dev`, the form runs against
- * an in-browser mock (src/lib/fll-gear-mock.ts) so the page can be previewed
- * with ?t=demo. Unset in a production build, the form shows "not open yet".
+ * Base URL of the gear plan API. `npm run dev` uses an in-browser mock
+ * (src/lib/fll-gear-mock.ts) so the page can be previewed with ?t=demo; set
+ * PUBLIC_FLL_GEAR_API to point a local run at a real API instead. Set it to
+ * "" in a build to show "not open yet".
  */
-export const FLL_GEAR_API: string = import.meta.env.PUBLIC_FLL_GEAR_API ?? "";
+export const FLL_GEAR_API: string =
+  import.meta.env.PUBLIC_FLL_GEAR_API ?? (import.meta.env.DEV ? "" : "https://volunteers-phi.vercel.app/api/gear-plan");
 
 export const DATES = {
   responseDue: "Wednesday, December 23",
@@ -29,7 +31,7 @@ export const DATES = {
   tableCollected: "December 2",
 };
 
-/** Single-select option names in Gear Plan 2026-27. Keep in step with the Worker. */
+/** Single-select option names in Gear Plan 2026-27. Keep in step with the volunteers app's src/server/gear-plan/service.ts. */
 export const PLAN = {
   keep: "Keep both",
   pickup: "Pickup both",

@@ -2,7 +2,7 @@
 // Per-team gear plan for LEGO League Challenge 2026-27 coaches. Reached only
 // by the tokened link in the coach email (/fll-gear?t=<token>); noindex and
 // unlinked from the nav. Data flow and the Airtable mapping are in
-// workers/fll-gear-api/README.md. Shared rules: src/lib/fll-gear.ts.
+// docs/gear-plan-api.md in piedmontmakers/volunteers. Shared rules: src/lib/fll-gear.ts.
 //
 // Table and kit count are not asked: they come from the team's record.
 // Time-bound: retire after the 10th Street check-in day (see src/data/fll-gear.ts).
@@ -309,7 +309,7 @@ const reviewed = "I've reviewed how to inventory our kits.";
   const done = $("#gear-done");
   const token = sessionStorage.getItem("fll-gear-token") ?? new URLSearchParams(location.search).get("t") ?? "";
 
-  // ───── API (real Worker, or the dev mock) ─────
+  // ───── API (the volunteers app, or the dev mock) ─────
   async function getTeam(t: string): Promise<TeamPrefill | null> {
     if (!FLL_GEAR_API && import.meta.env.DEV) return (await import("../lib/fll-gear-mock")).mockGetTeam(t);
     const res = await fetch(`${FLL_GEAR_API}/team?t=${encodeURIComponent(t)}`);

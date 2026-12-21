@@ -1,5 +1,6 @@
 // Shared contract for the LEGO League Challenge gear form (/fll-gear).
-// Imported by the page script, the dev mock, and the fll-gear-api Worker, so
+// Imported by the page script and the dev mock. The volunteers app keeps a copy
+// (src/server/gear-plan/contract.ts) for the API: keep the two in step, so
 // the browser and the server validate with the same rules. Keep it free of
 // Astro and DOM imports.
 

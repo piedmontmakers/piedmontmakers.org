@@ -1,4 +1,4 @@
-// Dev-only stand-in for the fll-gear-api Worker, so /fll-gear can be previewed
+// Dev-only stand-in for the gear plan API, so /fll-gear can be previewed
 // with `npm run dev` and no Airtable access. The page imports this only when
 // import.meta.env.DEV is true and PUBLIC_FLL_GEAR_API is unset, so it never
 // ships in a production build. Saved answers live in localStorage.
